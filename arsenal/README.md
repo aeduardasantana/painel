@@ -1,5 +1,14 @@
-# Arsenal · Módulo do PAINEL
+# Arsenal de Ferramentas — Biblioteca profissional
 
-Página autônoma da Fase 1, sem formulários ou dados de clientes. Os 174 nomes foram obtidos do catálogo mestre GEB; famílias e módulos vêm da estrutura de origem. Os arquivos publicados são informativos, com 203 páginas HTML. A importação futura das ferramentas exigirá revisão de autoria, duplicidades, ciência contextual e permissões.
+Catálogo publicado como subpágina do PAINEL: `/arsenal/`.
 
-A página é acessível pela rota `/arsenal/`, sem alterar a Home do PAINEL. GitHub Actions inclui a pasta `arsenal/` no espelho FTP da Locaweb.
+## Fundamentos
+- 11 campos de atuação com vocabulário editorial estável; família original identificável;
+- 174 registros históricos com códigos LEG preservados, nome documental e referências anotadas por tema;
+- 7 páginas de método e 10 de módulos;
+- índice bibliográfico com 22 fontes, glossário de perguntas de investigação e critérios de uso;
+- conteúdo informativo, sem formulários, testes ativos ou dados de pacientes.
+
+A fonte histórica é a planilha mestre do Arsenal no Google Drive. As referências são obras publicadas que fundamentam temas e critérios gerais e não implicam validação de cada arquivo histórico. Para transformar um recurso em aplicação, é necessário ler sua edição original, conferir autoria e direitos, verificar as propriedades de medida quando aplicável e estabelecer finalidade, instruções e controles de dados. A nomenclatura oficial da biblioteca é registrada em `criterios/index.html` e `perguntas/index.html`.
+
+As páginas são mantidas pelo repositório `aeduardasantana/painel`; a integração ao PAINEL preserva os módulos e a Home existentes.

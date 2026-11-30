@@ -24,7 +24,10 @@ jobs:
           test -f arsenal/style.css
           test -f arsenal/ferramentas/leg001.html
           test -f arsenal/ferramentas/leg174.html
-          test "$(find arsenal -name '*.html' | wc -l | tr -d ' ')" = "203"
+          test -f arsenal/referencias/index.html
+          test -f arsenal/perguntas/index.html
+          test -f arsenal/criterios/index.html
+          test "$(find arsenal -name '*.html' | wc -l | tr -d ' ')" = "206"
           python3 - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
