@@ -74,7 +74,7 @@ jobs:
           set net:timeout 20
           set ftp:ssl-allow false
           cd public_html/painel
-          mirror -R --only-newer arsenal arsenal
+          mirror -R --parallel=3 --transfer-all arsenal arsenal
           bye
           EOF
       - name: Verificar rotas públicas do Arsenal
