@@ -1,0 +1,88 @@
+name: Publicar Arsenal no Painel
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'arsenal/**'
+      - '.github/workflows/deploy-arsenal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: locaweb-painel-arsenal
+  cancel-in-progress: true
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Conferir arquivos do Arsenal
+        uses: actions/checkout@v4
+      - name: Validar navegação estática
+        run: |
+          set -euo pipefail
+          test -f arsenal/index.html
+          test -f arsenal/style.css
+          test -f arsenal/ferramentas/leg001.html
+          test -f arsenal/ferramentas/leg174.html
+          test "$(find arsenal -name '*.html' | wc -l | tr -d ' ')" = "203"
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "a":
+                      self.links.extend(value for key, value in attrs if key == "href" and value)
+          root = Path("arsenal")
+          pages = list(root.rglob("*.html"))
+          broken = []
+          for page in pages:
+              parser = Links()
+              parser.feed(page.read_text(encoding="utf-8"))
+              for href in parser.links:
+                  if href.startswith(("/", "#", "https://", "http://", "mailto:")):
+                      continue
+                  target = (page.parent / href.split("#")[0]).resolve()
+                  if not target.is_file():
+                      broken.append((str(page), href))
+          if broken:
+              raise SystemExit("Links quebrados: " + repr(broken[:10]))
+          print(f"OK: {len(pages)} páginas, sem links internos quebrados")
+          PY
+      - name: Conferir acesso de publicação
+        env:
+          FTP_HOST: ${{ secrets.HOST || secrets.LOCAWEB_FTP_HOST }}
+          FTP_USER: ${{ secrets.USER || secrets.LOCAWEB_FTP_USER }}
+          FTP_PASS: ${{ secrets.PASS || secrets.LOCAWEB_FTP_PASSWORD }}
+        run: |
+          test -n "$FTP_HOST" && test -n "$FTP_USER" && test -n "$FTP_PASS" || {
+            echo "::error::Credenciais FTP do Painel não configuradas."
+            exit 1
+          }
+      - name: Instalar cliente FTP
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Publicar exclusivamente o módulo Arsenal
+        env:
+          FTP_HOST: ${{ secrets.HOST || secrets.LOCAWEB_FTP_HOST }}
+          FTP_USER: ${{ secrets.USER || secrets.LOCAWEB_FTP_USER }}
+          FTP_PASS: ${{ secrets.PASS || secrets.LOCAWEB_FTP_PASSWORD }}
+        run: |
+          lftp -u "$FTP_USER","$FTP_PASS" "$FTP_HOST" <<'EOF'
+          set net:max-retries 3
+          set net:timeout 20
+          set ftp:ssl-allow false
+          cd public_html/painel
+          mirror -R --only-newer arsenal arsenal
+          bye
+          EOF
+      - name: Verificar rotas públicas do Arsenal
+        run: |
+          set -euo pipefail
+          origin="https://painel.compassrosesystems.com.br"
+          for path in /arsenal/ /arsenal/style.css /arsenal/ferramentas/leg001.html /arsenal/ferramentas/leg174.html /arsenal/familias/01.html /arsenal/metodo/analise.html /arsenal/produtos/p01.html; do
+            code=$(curl -L --silent --show-error --max-time 25 -o /dev/null -w '%{http_code}' "$origin$path")
+            echo "$path -> HTTP $code"
+            test "$code" = "200"
+          done
