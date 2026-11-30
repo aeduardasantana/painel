@@ -7,6 +7,7 @@ on:
       - 'sistemas/**'
       - 'busca-comercial/**'
       - 'portfolios/**'
+      - 'arsenal/**'
       - '.github/workflows/deploy-solucoes.yml'
   pull_request:
     branches: [main]
@@ -50,6 +51,7 @@ jobs:
           grep -q 'DirectoryIndex index.php' portfolios/.htaccess
           grep -q 'Require all denied' portfolios/.htaccess
           test ! -f portfolios/index.html
+          test -f arsenal/index.html && test -f arsenal/style.css && test -f arsenal/ferramentas/leg174.html
           test -f sistemas/rotinas-app.js && node --check sistemas/rotinas-app.js
           test -f sistemas/rotinas-update.js && node --check sistemas/rotinas-update.js
           grep -q 'app-update-check' sistemas/rotinas.php
@@ -155,6 +157,7 @@ jobs:
           put portfolios/.htaccess -o portfolios/.htaccess
           rm -f portfolios/index.html
           mirror -R --only-newer portfolios portfolios
+          mirror -R --only-newer arsenal arsenal
           rm -f l/index.html
           bye
           EOF
@@ -232,6 +235,11 @@ jobs:
           done
           code=$(curl --silent --show-error --max-time 25 -o /dev/null -w '%{http_code}' "$origin/sistemas/rotinas-disparar.php")
           test "$code" = "403"
+          for path in /arsenal/ /arsenal/style.css /arsenal/ferramentas/leg001.html /arsenal/ferramentas/leg174.html; do
+            code=$(curl --silent --show-error --max-time 25 -o /dev/null -w '%{http_code}' "$origin$path")
+            echo "$path -> HTTP $code"
+            test "$code" = "200"
+          done
           expect_forbidden "/portfolios/index.html"
           expect_forbidden "/portfolios/_core.php"
 
