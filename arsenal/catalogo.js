@@ -1,3 +1,5 @@
+/* Carregamento comum nas páginas que utilizam o catálogo. */
+(()=>{if(typeof document==='undefined'||!document.currentScript||[...document.scripts].some(s=>/\/acessibilidade\.js(?:[?#]|$)/.test(s.src)))return;const script=document.createElement('script');script.src=new URL('acessibilidade.js',document.currentScript.src).href;script.defer=true;document.head.appendChild(script);})();
 /* Arsenal v0.7.5 — filtros locais, sem armazenamento */
 (()=>{'use strict';
 const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
