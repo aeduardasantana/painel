@@ -36,6 +36,9 @@ jobs:
           grep -q 'GEB_PORTAL_SESSION_V2' sistemas/rotinas.php
           grep -q 'GEB_PORTAL_SESSION_V2' sistemas/editorial.php
           grep -Fq '<FilesMatch "^\.editorial-events\.jsonl$">' sistemas/.htaccess
+          php -l sistemas/mercado.php
+          node --check sistemas/mercado.js
+          grep -q "/sistemas/mercado.php" sistemas/index.html
           php -l sistemas/catalogo.php
           php -l sistemas/catalogo-links.php
           grep -q '/sistemas/catalogo.php' sistemas/index.html
@@ -208,6 +211,7 @@ jobs:
           expect_redirect "/sistemas/pop.php"
           expect_redirect "/sistemas/rotinas.php"
           expect_redirect "/sistemas/editorial.php"
+          expect_redirect "/sistemas/mercado.php"
           expect_redirect "/sistemas/rotinas-desempenho.php"
           expect_forbidden "/sistemas/.rotinas-gestao.json"
           expect_forbidden "/sistemas/.editorial-events.jsonl"

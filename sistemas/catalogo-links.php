@@ -286,6 +286,12 @@ return json_decode(<<<'GEB_URLS_JSON'
         "description": "Planejamento e apuração do Gestão em Pauta."
       },
       {
+        "title": "Inteligência de Mercado",
+        "url": "/sistemas/mercado.php",
+        "type": "Interno",
+        "description": "Protocolos de pesquisa, benchmarking e testes de percepção sintética."
+      },
+      {
         "title": "Radar CNPJ",
         "url": "https://radarcnpj.compassrosesystems.com.br/",
         "type": "Sistema",
