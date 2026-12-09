@@ -1,0 +1,23 @@
+<?php
+declare(strict_types=1);
+ini_set('display_errors','0');
+ini_set('session.use_strict_mode','1');
+ini_set('session.use_only_cookies','1');
+ini_set('session.cookie_httponly','1');
+ini_set('session.cookie_secure','1');
+session_name('GEB_PORTAL_SESSION_V2');
+session_set_cookie_params(['lifetime'=>0,'path'=>'/','secure'=>true,'httponly'=>true,'samesite'=>'Lax']);
+session_start();
+header('Cache-Control: no-store, no-cache, must-revalidate, private');
+header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: DENY');
+header('Referrer-Policy: no-referrer');
+header('X-Robots-Tag: noindex, nofollow');
+header("Content-Security-Policy: default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
+if (empty($_SERVER['HTTPS']) || $_SERVER['HTTPS'] === 'off') {http_response_code(403);exit('HTTPS obrigatório.');}
+if (($_SESSION['auth'] ?? false) !== true || time() - (int)($_SESSION['auth_at'] ?? 0) >= 28800) {
+ header('Location: /sistemas/',true,302);exit;
+}
+$_SESSION['auth_at']=time();
+session_write_close();
+?><!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Análise Multidimensional | Arsenal Profissional</title><link rel="stylesheet" href="/arsenal/style.css"></head><body><a class="skip" href="#conteudo">Ir para o conteúdo</a><header class="nav"><div class="container nav-inner"><a class="brand" href="/arsenal/"><span class="brand-name">Eduarda Bispo</span><small>ARSENAL PROFISSIONAL</small></a><nav aria-label="Navegação"><a href="/arsenal/index.html#metodo">Metodologia</a><a href="/arsenal/metodo/analise.html">Análise Situacional</a><a href="/arsenal/criterios/index.html">Critérios</a></nav><a class="nav-back" href="/sistemas/">PAINEL</a></div></header><main id="conteudo"><section class="innerhero"><div class="container"><div class="crumb"><a href="/arsenal/">Arsenal</a> / Metodologia</div><div class="eyebrow">CONSULTA PROFISSIONAL RESTRITA</div><h1>Análise Multidimensional</h1><p>Fundamentos e aplicação. Consulte as referências autorais, o repertório científico e o material de apoio à investigação situacional. A documentação é mantida na conta Google autorizada, sem conteúdo metodológico integral no repositório público.</p></div></section><section class="section"><div class="container"><div class="section-head"><div><div class="eyebrow">ACERVO METODOLÓGICO</div><h2>Referências de trabalho</h2></div><p>Os documentos exigem autorização da conta Google. O login do PAINEL não concede acesso aos arquivos.</p></div><div class="cards"><a class="card" href="https://docs.google.com/document/d/1AOJSbTRd_NPuoNrn55741TdWc1QlYgTlqU2JsbJLEhs/edit" target="_blank" rel="noopener noreferrer"><h3>Interpretação e aplicação</h3><p>Estrutura autoral de investigação, nomenclatura, vivências e perspectivas.</p><span class="go">Consultar documento</span></a><a class="card" href="https://docs.google.com/document/d/1jLkP5n-arYxG94TI_OFwlAJMb_r1nX16YHqYQQuofK0/edit" target="_blank" rel="noopener noreferrer"><h3>Fundamentação científica e filosófica</h3><p>Referências de estudo, contribuições conceituais e limites da evidência.</p><span class="go">Consultar documento</span></a><a class="card" href="https://docs.google.com/document/d/12-F7UDqIHY7Qp8KTksDuYFYQZA6ymXsWN9YbemGVaP8/edit" target="_blank" rel="noopener noreferrer"><h3>Recurso interativo — arquivo técnico</h3><p>Código preservado da antiga página de abordagem. Material para futura integração ao ambiente de aplicação, ainda não executável nesta página.</p><span class="go">Consultar arquivo restrito</span></a></div><div class="panel"><h2>Aplicação profissional</h2><p>Selecione recursos conforme a demanda, os fatos disponíveis e a finalidade da análise. Diferencie relatos, observações e hipóteses. A metodologia não é um teste diagnóstico nem uma escala de classificação da pessoa.</p><div class="actions"><a class="btn secondary" href="/arsenal/metodo/analise.html">Análise Situacional</a><a class="btn secondary" href="/arsenal/metodo/devolutiva.html">Devolutiva fundamentada</a><a class="btn secondary" href="/arsenal/index.html#catalogo">Ferramentas e intervenções</a></div></div><p class="note">Esta página é uma entrada de consulta. Não recolhe respostas, não registra informações de atendimento e não altera o aplicativo autenticado de atendimento.</p></div></section></main><footer class="footer"><div class="container footerline"><div><strong>Eduarda Bispo</strong><p>Arsenal profissional</p></div><div><a href="/arsenal/">Voltar ao Arsenal</a></div></div></footer></body></html>
